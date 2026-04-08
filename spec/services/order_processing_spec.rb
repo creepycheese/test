@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe OrderProcessor do
+RSpec.describe OrderProcessing do
  let(:user) { FactoryBot.create(:user) }
  let!(:account) { FactoryBot.create(:account, user: user, balance: 500) }
  let(:order) { FactoryBot.create(:order, user: user, amount: 100) }
