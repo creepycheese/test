@@ -1,0 +1,13 @@
+require 'rails_helper'
+
+RSpec.describe OrderProcessor do
+ let(:user) { create(:user) }
+ let!(:account) { create(:account, user: user, balance: 500) }
+ let(:order) { create(:order, user: user, amount: 100) }
+
+ it 'completes order' do
+  described_class.new(order).complete!
+  expect(order.reload).to be_successful
+  expect(account.reload.balance).to eq(400)
+ end
+end
