@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe "Orders", type: :request do
- let(:user) { create(:user) }
- let!(:account) { create(:account, user: user, balance: 500) }
+ let(:user) { FactoryBot.create(:user) }
+ let!(:account) { FactoryBot.create(:account, user: user, balance: 500) }
 
  before do
   allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(user)

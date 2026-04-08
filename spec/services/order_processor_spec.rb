@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe OrderProcessor do
- let(:user) { create(:user) }
- let!(:account) { create(:account, user: user, balance: 500) }
- let(:order) { create(:order, user: user, amount: 100) }
+ let(:user) { FactoryBot.create(:user) }
+ let!(:account) { FactoryBot.create(:account, user: user, balance: 500) }
+ let(:order) { FactoryBot.create(:order, user: user, amount: 100) }
 
  it 'completes order' do
   described_class.new(order).complete!
